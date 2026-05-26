@@ -5,7 +5,7 @@ namespace LoginCore.Models
     public class Cliente
     {
         [Display(Name = "Código", Description = "Código")]
-        public string Id { get; set; }
+        public int Id { get; set; }
 
         [Display(Name = "Nome completo", Description = "Nome completo")]
         [Required(ErrorMessage = "O nome completo é obrigatório")]
