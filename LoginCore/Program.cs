@@ -1,9 +1,17 @@
+using LoginCore.Repository;
+using LoginCore.Repository.Contract;
+
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
+
+builder.Services.AddScoped<IClienteRepository, ClienteRepository>();
+builder.Services.AddScoped<IColaboradorRepository, ColaboradorRepository>();
+
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

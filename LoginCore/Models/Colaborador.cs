@@ -5,7 +5,7 @@ namespace LoginCore.Models
     public class Colaborador
     {
         [Display(Name = "Código")]
-        public string Id { get; set; }
+        public int Id { get; set; }
 
         [Display(Name = "Nome e Sobrenome")]
         [Required(ErrorMessage = "O nome completo é obrigatório")]
