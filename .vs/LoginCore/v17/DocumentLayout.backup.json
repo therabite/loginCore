@@ -3,12 +3,16 @@
   "WorkspaceRootPath": "C:\\Users\\3mtec\\source\\repos\\LoginCore\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{332176C1-5388-4DAF-988E-44E23BE1B67D}|LoginCore\\LoginCore.csproj|c:\\users\\3mtec\\source\\repos\\logincore\\logincore\\libraries\\login\\logincolaborador.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{332176C1-5388-4DAF-988E-44E23BE1B67D}|LoginCore\\LoginCore.csproj|solutionrelative:logincore\\libraries\\login\\logincolaborador.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{332176C1-5388-4DAF-988E-44E23BE1B67D}|LoginCore\\LoginCore.csproj|c:\\users\\3mtec\\source\\repos\\logincore\\logincore\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{332176C1-5388-4DAF-988E-44E23BE1B67D}|LoginCore\\LoginCore.csproj|solutionrelative:logincore\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{332176C1-5388-4DAF-988E-44E23BE1B67D}|LoginCore\\LoginCore.csproj|c:\\users\\3mtec\\source\\repos\\logincore\\logincore\\libraries\\login\\login.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{332176C1-5388-4DAF-988E-44E23BE1B67D}|LoginCore\\LoginCore.csproj|solutionrelative:logincore\\libraries\\login\\login.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{332176C1-5388-4DAF-988E-44E23BE1B67D}|LoginCore\\LoginCore.csproj|c:\\users\\3mtec\\source\\repos\\logincore\\logincore\\libraries\\login\\logincolaborador.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{332176C1-5388-4DAF-988E-44E23BE1B67D}|LoginCore\\LoginCore.csproj|solutionrelative:logincore\\libraries\\login\\logincolaborador.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{332176C1-5388-4DAF-988E-44E23BE1B67D}|LoginCore\\LoginCore.csproj|c:\\users\\3mtec\\source\\repos\\logincore\\logincore\\libraries\\sessao\\sessao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -39,12 +43,25 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Users\\3mtec\\source\\repos\\LoginCore\\LoginCore\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "LoginCore\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Users\\3mtec\\source\\repos\\LoginCore\\LoginCore\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "LoginCore\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAA0AAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-27T14:26:45.322Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "LoginColaborador.cs",
               "DocumentMoniker": "C:\\Users\\3mtec\\source\\repos\\LoginCore\\LoginCore\\Libraries\\Login\\LoginColaborador.cs",
               "RelativeDocumentMoniker": "LoginCore\\Libraries\\Login\\LoginColaborador.cs",
               "ToolTip": "C:\\Users\\3mtec\\source\\repos\\LoginCore\\LoginCore\\Libraries\\Login\\LoginColaborador.cs",
               "RelativeToolTip": "LoginCore\\Libraries\\Login\\LoginColaborador.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACEAAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-05-27T12:07:42.853Z",
               "EditorCaption": ""
@@ -57,14 +74,14 @@
               "RelativeDocumentMoniker": "LoginCore\\Libraries\\Login\\Login.cs",
               "ToolTip": "C:\\Users\\3mtec\\source\\repos\\LoginCore\\LoginCore\\Libraries\\Login\\Login.cs",
               "RelativeToolTip": "LoginCore\\Libraries\\Login\\Login.cs",
-              "ViewState": "AgIAAAUAAAAAAAAAAAAxwCMAAAAnAAAAAAAAAA==",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAACMAAAAnAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-05-27T11:38:27.378Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "Sessao.cs",
               "DocumentMoniker": "C:\\Users\\3mtec\\source\\repos\\LoginCore\\LoginCore\\Libraries\\Sessao\\Sessao.cs",
               "RelativeDocumentMoniker": "LoginCore\\Libraries\\Sessao\\Sessao.cs",
@@ -72,12 +89,11 @@
               "RelativeToolTip": "LoginCore\\Libraries\\Sessao\\Sessao.cs",
               "ViewState": "AgIAAA0AAAAAAAAAAAAiwCcAAAA/AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-27T11:16:17.333Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-27T11:16:17.333Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "ClienteRepository.cs",
               "DocumentMoniker": "C:\\Users\\3mtec\\source\\repos\\LoginCore\\LoginCore\\Repository\\ClienteRepository.cs",
               "RelativeDocumentMoniker": "LoginCore\\Repository\\ClienteRepository.cs",
@@ -85,12 +101,11 @@
               "RelativeToolTip": "LoginCore\\Repository\\ClienteRepository.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAATAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-26T12:01:29.502Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-26T12:01:29.502Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\3mtec\\source\\repos\\LoginCore\\LoginCore\\Program.cs",
               "RelativeDocumentMoniker": "LoginCore\\Program.cs",
@@ -98,12 +113,11 @@
               "RelativeToolTip": "LoginCore\\Program.cs",
               "ViewState": "AgIAABYAAAAAAAAAAAAtwCMAAAAWAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-26T11:50:57.986Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-26T11:50:57.986Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 6,
               "Title": "ColaboradorRepository.cs",
               "DocumentMoniker": "C:\\Users\\3mtec\\source\\repos\\LoginCore\\LoginCore\\Repository\\ColaboradorRepository.cs",
               "RelativeDocumentMoniker": "LoginCore\\Repository\\ColaboradorRepository.cs",
@@ -111,8 +125,7 @@
               "RelativeToolTip": "LoginCore\\Repository\\ColaboradorRepository.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAA/AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-26T11:09:08.342Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-05-26T11:09:08.342Z"
             }
           ]
         }
