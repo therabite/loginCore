@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LoginCore")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8575394c10627ead181ec02bed57961f946d9dfd")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+99f2bcb1c1d39351433cc142a4272430beec14c8")]
 [assembly: System.Reflection.AssemblyProductAttribute("LoginCore")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LoginCore")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -28,7 +28,7 @@ namespace LoginCore.Repository
 
                 cmd.Parameters.Add("@Id", MySqlDbType.VarChar).Value = cliente.Id;
                 cmd.Parameters.Add("@Nome", MySqlDbType.VarChar).Value = cliente.nome;
-                cmd.Parameters.Add("@Nascimento", MySqlDbType.DateTime).Value = cliente.nascimento.ToString('yyyy/MM/dd');
+                cmd.Parameters.Add("@Nascimento", MySqlDbType.DateTime).Value = cliente.nascimento.ToString();
                 cmd.Parameters.Add("@Sexo", MySqlDbType.VarChar).Value = cliente.sexo;
                 cmd.Parameters.Add("@CPF", MySqlDbType.VarChar).Value = cliente.cpf;
                 cmd.Parameters.Add("@Telefone", MySqlDbType.VarChar).Value = cliente.telefone;
@@ -51,7 +51,7 @@ namespace LoginCore.Repository
                 MySqlCommand cmd = new MySqlCommand("insert into Cliente(Nome,Nascimento,Sexo,CPF,Telefone,Email,Senha,Situacao) values (@Nome,@Nascimento,@Sexo,@CPF,@Telefone,@Email,@Senha,@Situacao)", conexao);
 
                 cmd.Parameters.Add("@Nome", MySqlDbType.VarChar).Value = cliente.nome;
-                cmd.Parameters.Add("@Nascimento", MySqlDbType.DateTime).Value = cliente.nascimento.ToString('yyyy/MM/dd');
+                cmd.Parameters.Add("@Nascimento", MySqlDbType.DateTime).Value = cliente.nascimento.ToString();
                 cmd.Parameters.Add("@Sexo", MySqlDbType.VarChar).Value = cliente.sexo;
                 cmd.Parameters.Add("@CPF", MySqlDbType.VarChar).Value = cliente.cpf;
                 cmd.Parameters.Add("@Telefone", MySqlDbType.VarChar).Value = cliente.telefone;
@@ -102,7 +102,7 @@ namespace LoginCore.Repository
                 {
                     cliente.Id = Convert.ToInt32(dr["Id"]);
                     cliente.nome = Convert.ToString(dr["Nome"]);
-                    cliente.nascimento = Convert.ToDateTime(dr["Nascimento"]);
+                    cliente.nascimento = Convert.ToString(dr["Nascimento"]);
 
                     cliente.sexo = Convert.ToString(dr["Sexo"]);
                     cliente.cpf = Convert.ToString(dr["CPF"]);
@@ -133,7 +133,7 @@ namespace LoginCore.Repository
                 {
                     cliente.Id = (Int32)(dr["id"]);
                     cliente.nome = (string)(dr["Nome"]);
-                    cliente.nascimento = (DateTime)(dr["Nascimento"]);
+                    cliente.nascimento = (string)(dr["Nascimento"]);
                     cliente.sexo = (string)(dr["Sexo"]);
                     cliente.cpf = (string)(dr["CPF"]);
                     cliente.telefone = (string)(dr["Telefone"]);
@@ -168,7 +168,7 @@ namespace LoginCore.Repository
                         {
                             Id = Convert.ToInt32(dr["Id"]),
                             nome = (string)(dr["Nome"]),
-                            nascimento = Convert.ToDateTime(dr["Nascimento"]),
+                            nascimento = Convert.ToString(dr["Nascimento"]),
                             sexo = Convert.ToString(dr["Sexo"]),
                             cpf = Convert.ToString(dr["CPF"]),
                             telefone = Convert.ToString(dr["Telefone"]),
