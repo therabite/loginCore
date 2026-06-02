@@ -1,4 +1,9 @@
-﻿using LoginCore.Models;
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Threading.Tasks;
+using LoginCore.Models;
 using X.PagedList;
 
 namespace LoginCore.Repository.Contract
@@ -7,11 +12,11 @@ namespace LoginCore.Repository.Contract
     {
         Cliente Login(string Email, string Senha);
 
-        void Cadastrar (Cliente cliente);
+        //CRUD
+        void Cadastrar(Cliente cliente);
         void Atualizar(Cliente cliente);
-        void Excluir (Cliente cliente);
-
-        Cliente ObterCliente(int id);
+        void Excluir(int Id);
+        Cliente ObterCliente(int Id);
         IEnumerable<Cliente> ObterTodosClientes();
         IPagedList<Cliente> ObterTodosClientes(int? pagina, string pesquisa);
     }

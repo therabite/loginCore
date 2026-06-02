@@ -39,6 +39,12 @@ namespace LoginCore.Models
         [StringLength(8, MinimumLength =6, ErrorMessage = "A senha deve ter entre 6 e 10 caracteres")]
         public string senha { get; set; }
 
+        [Display(Name = "Confirmação da Senha")]
+        [DataType(DataType.Password)]
+        [Required(ErrorMessage = "Senha tem que ser confirmada")]
+        [StringLength(10, MinimumLength = 6, ErrorMessage = "A senha deve ter entre 6 e 10 caracteres")]
+        public string confirmacaoSenha { get; set; }
+
         [Display(Name = "Situacao", Description = "Situacao")]
         [Required(ErrorMessage = "A situação é obrigatória")]
         public string situacao { get; set; }

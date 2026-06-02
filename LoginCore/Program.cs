@@ -1,15 +1,20 @@
 using LoginCore.Repository;
 using LoginCore.Repository.Contract;
 
-
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
+builder.Services.AddHttpContextAccessor();
+
 builder.Services.AddScoped<IClienteRepository, ClienteRepository>();
 builder.Services.AddScoped<IColaboradorRepository, ColaboradorRepository>();
+builder.Services.AddScoped<LoginCore.Libraries.Sessao.Sessao>();
+builder.Services.AddScoped<LoginCore.Libraries.Login.LoginCliente>();
+builder.Services.AddScoped<LoginCore.Libraries.Login.LoginColaborador>();
 
+// Corrigir problema com TEMPDATA
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession(options =>
 {
@@ -21,8 +26,6 @@ builder.Services.AddSession(options =>
 });
 builder.Services.AddMvc().AddSessionStateTempDataProvider();
 
-builder.Services.AddScoped<LoginCore.Libraries.Sessao.Sessao>();
-
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -30,14 +33,15 @@ if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
 }
-app.UseStaticFiles();
-app.UseHttpsRedirection();
-app.UseCookiePolicy();
-app.UseDefaultFiles();
-app.UseSession();
 app.UseRouting();
 
+app.UseCookiePolicy();
+
+app.UseSession();
+
 app.UseAuthorization();
+
+app.UseStaticFiles();
 
 app.MapControllerRoute(
     name: "default",

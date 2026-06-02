@@ -1,4 +1,6 @@
-﻿<!DOCTYPE html>
+﻿@inject LoginCore.Libraries.Login.LoginCliente _LoginCliente
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -26,6 +28,22 @@
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                         </li>
                     </ul>
+                    <li class="nav-item dropdown" style="list-style:none">
+                        @if (_LoginCliente.GetCliente() != null)
+                        {
+                            <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">@_LoginCliente.GetCliente().nome</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Minhas Compras</a></li>
+                                <li><a class="dropdown-item" href="#">Meu perfil</a></li>
+                                <li><hr class="dropdown-divider" /></li>
+                                <li><a class="dropdown-item" href="/Home/LogoutCliente">Sair</a></li>
+                            </ul>
+                        }
+                        else
+                        {
+                            <a class="nav-link" href="/Home/Login"><i class="fas fa-user-alt"></i>Login</a>
+                        }
+                    </li>
                 </div>
             </div>
         </nav>

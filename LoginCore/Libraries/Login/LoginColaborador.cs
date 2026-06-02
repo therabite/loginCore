@@ -1,6 +1,6 @@
-﻿using LoginCore.Models;
+﻿using LoginCore.Libraries.Sessao;
+using LoginCore.Models;
 using Newtonsoft.Json;
-
 namespace LoginCore.Libraries.Login
 {
     public class LoginColaborador
@@ -14,6 +14,7 @@ namespace LoginCore.Libraries.Login
 
         public void Login(Colaborador colaborador)
         {
+            //serializar
             string colaboradorJSONString = JsonConvert.SerializeObject(colaborador);
 
             _sessao.Cadastrar(Key, colaboradorJSONString);
@@ -21,7 +22,8 @@ namespace LoginCore.Libraries.Login
 
         public Colaborador GetColaborador()
         {
-            if(_sessao.Existe(Key))
+            //deserializar
+            if (_sessao.Existe(Key))
             {
                 string colaboradorJSONString = _sessao.Consultar(Key);
                 return JsonConvert.DeserializeObject<Colaborador>(colaboradorJSONString);

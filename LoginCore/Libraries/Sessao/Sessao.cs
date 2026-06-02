@@ -1,4 +1,6 @@
-﻿namespace LoginCore.Libraries.Sessao
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace LoginCore.Libraries.Sessao
 {
     public class Sessao
     {
@@ -7,17 +9,19 @@
         {
             _context = context;
         }
+
         public void Cadastrar(string Key, string Valor)
         {
             _context.HttpContext.Session.SetString(Key, Valor);
         }
+
         public string Consultar(string Key)
         {
             return _context.HttpContext.Session.GetString(Key);
         }
         public bool Existe(string Key)
         {
-            if(_context.HttpContext.Session.GetString(Key) == null)
+            if (_context.HttpContext.Session.GetString(Key) == null)
             {
                 return false;
             }
