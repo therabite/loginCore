@@ -26,6 +26,8 @@ builder.Services.AddSession(options =>
 });
 builder.Services.AddMvc().AddSessionStateTempDataProvider();
 
+
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -35,16 +37,22 @@ if (!app.Environment.IsDevelopment())
 }
 app.UseRouting();
 
+app.UseAuthorization();
+
+app.MapStaticAssets();
+
 app.UseCookiePolicy();
 
 app.UseSession();
 
-app.UseAuthorization();
-
-app.UseStaticFiles();
+app.MapControllerRoute(
+    name: "areas",
+    pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}");
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}");
+    pattern: "{controller=Home}/{action=Index}/{id?}")
+    .WithStaticAssets();
+
 
 app.Run();

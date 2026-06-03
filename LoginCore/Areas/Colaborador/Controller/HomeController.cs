@@ -3,16 +3,17 @@ using LoginCore.Models.Constant;
 using LoginCore.Repository.Contract;
 using Microsoft.AspNetCore.Mvc;
 
-namespace LoginCore.Areas.Colaborador
+namespace ProjetoNilson4.Areas.Colaborador.Controllers
 {
+    [Area("Colaborador")]
     public class HomeController : Controller
     {
-        private IColaboradorRepository _colaboradorRepository;
+        private IColaboradorRepository _repositoryColaborador;
         private LoginColaborador _loginColaborador;
 
-        public HomeController(IColaboradorRepository colaboradorRepository, LoginColaborador loginColaborador)
+        public HomeController(IColaboradorRepository repositoryColaborador, LoginColaborador loginColaborador)
         {
-            _colaboradorRepository = colaboradorRepository;
+            _repositoryColaborador = repositoryColaborador;
             _loginColaborador = loginColaborador;
         }
 
@@ -20,27 +21,66 @@ namespace LoginCore.Areas.Colaborador
         {
             return View();
         }
-
-        public IActionResult Login() {
-            return View();
+        public IActionResult Logout()
+        {
+            _loginColaborador.Logout();
+            return RedirectToAction("Login", "Home");
         }
 
         [HttpPost]
-        public IActionResult Login([FromForm] Models.Colaborador colaborador)
+        public IActionResult Login([FromForm] LoginCore.Models.Colaborador colaborador)
         {
-            Models.Colaborador colaborador = _colaboradorRepository.Login(colaborador.email, colaborador.senha, colaborador.tipo);
-            if(colaborador.email != null && colaborador.senha != null && colaborador.tipo != ColaboradorTipoConstant)
-            {
-                _loginColaborador.Login(colaboradorDB);
+            var colaboradorDB = _repositoryColaborador.Login(colaborador.email, colaborador.senha);
 
-                return new RedirectResult(Url.Action(nameof(PainelGerente)));
-            }
-            if (colaborador.email != null && colaborador.senha != null && colaborador.tipo != ColaboradorTipoConstant)
+            if (colaboradorDB != null && !string.IsNullOrEmpty(colaboradorDB.email) && !string.IsNullOrEmpty(colaboradorDB.senha))
             {
-                _loginColaborador.Login(colaboradorDB);
-
-                return new RedirectResult(Url.Action(nameof(PainelGerente)));                                                                                       
+                if (colaboradorDB.tipo == ColaboradorTipoConstant.Gerente)
+                {
+                    _loginColaborador.Login(colaboradorDB);
+                    var redirectUrl = Url.Action(nameof(PainelGerente));
+                    if (!string.IsNullOrEmpty(redirectUrl))
+                    {
+                        return new RedirectResult(redirectUrl);
+                    }
+                    return RedirectToAction(nameof(Index));
+                }
+                else if (colaboradorDB.tipo == ColaboradorTipoConstant.Comum)
+                {
+                    _loginColaborador.Login(colaboradorDB);
+                    var redirectUrl = Url.Action(nameof(PainelComum));
+                    if (!string.IsNullOrEmpty(redirectUrl))
+                    {
+                        return new RedirectResult(redirectUrl);
+                    }
+                    return RedirectToAction(nameof(Index));
+                }
             }
+
+            ViewData["MSG_E"] = "Usuário não encontrado, verifique email e senha digitado";
+            return View();
+        }
+
+
+        public IActionResult PainelGerente()
+        {
+            ViewBag.Nome = _loginColaborador.GetColaborador().nome;
+            ViewBag.Tipo = _loginColaborador.GetColaborador().tipo;
+            ViewBag.Email = _loginColaborador.GetColaborador().email;
+            return View();
+
+        }
+
+        public IActionResult PainelComum()
+        {
+            ViewBag.Nome = _loginColaborador.GetColaborador().nome;
+            ViewBag.Tipo = _loginColaborador.GetColaborador().tipo;
+            ViewBag.Email = _loginColaborador.GetColaborador().email;
+            return View();
+
+        }
+        public IActionResult Painel()
+        {
+            return View();
         }
     }
 }
